@@ -62,11 +62,20 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spac
 .fps-faron{width:95%;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 18px rgba(56,189,248,.7);animation:fillBar 1.5s ease-out}
 .fps-van{width:31%;height:100%;background:#475569;animation:fillBar 1.5s ease-out}
 
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.tier{background:rgba(4,9,24,.7);border:1px solid rgba(56,189,248,.18);border-radius:14px;padding:12px 10px;text-align:center;transition:.25s}
+.tier:hover{border-color:var(--a);transform:translateY(-2px);background:rgba(15,30,70,.75)}
+.tier small{display:block;font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.tier b{display:block;font-size:15px;color:var(--a);margin-bottom:2px}
+.tier span{display:block;font-size:11px;color:#64748b}
+.fps-note{margin-top:12px;font-size:12px!important;color:#64748b!important}
+
 .step-num{font-size:14px;font-weight:900;color:var(--bg);background:var(--a);width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 16px rgba(56,189,248,.6)}
 
 @media(max-width:860px){
   .c-big,.c-med,.c-half,.c-third{grid-column:span 12}
   .nl a:not(.ndl){display:none}
+  .tiers{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -81,7 +90,7 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spac
       <a href="#mozliwosci">Możliwości</a>
       <a href="#wydajnosc">Wydajność</a>
       <a href="#start">Jak zacząć</a>
-      <a href="https://github.com" download="FaronClient.exe" class="ndl">Pobierz</a>
+      <a id="dl1" href="#" download="FaronClient.exe" class="ndl">Pobierz</a>
     </nav>
   </p>
 </header>
@@ -92,7 +101,7 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spac
     <h1>Nowy poziom gry z<br><span class="gr">FARON CLIENT</span></h1>
     <p class="sub">Lekki, błyskawiczny klient stworzony pod maksymalne FPS-y i czyste PvP. Uruchamiasz jednym kliknięciem bez ręcznego wgrywania modów.</p>
     <p class="cta">
-      <a href="https://github.com" download="FaronClient.exe" class="bm">⬇ Pobierz FaronClient (.EXE)</a>
+      <a id="dl2" href="#" download="FaronClient.exe" class="bm">⬇ Pobierz FaronClient (.EXE)</a>
       <a href="#mozliwosci" class="bs">Zobacz co potrafi</a>
     </p>
     <p class="meta">Windows 10 / 11 • 100% Darmowy • Konta Premium oraz Non-Premium</p>
@@ -119,48 +128,22 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spac
     <article id="wydajnosc" class="card c-half">
       <span class="tag">📈 Test Wydajności</span>
       <h3>Ponad 3x więcej FPS w grze</h3>
-      <p>Średni wynik klatek na sekundę na tej samej konfiguracji sprzętowej:</p>
+      <p>Przykładowy wynik klatek na sekundę na tej samej konfiguracji:</p>
       <p class="fps-row">
         <span class="fps-lbl"><span>FaronClient 1.21.4</span><span style="color:#38bdf8">~480 FPS</span></span>
         <span class="fps-track" style="display:block"><span class="fps-faron" style="display:block"></span></span>
         <span class="fps-lbl"><span style="color:#94a3b8">Zwykły Minecraft</span><span style="color:#94a3b8">~145 FPS</span></span>
         <span class="fps-track" style="display:block;margin-bottom:0"><span class="fps-van" style="display:block"></span></span>
       </p>
+      <p class="tiers">
+        <span class="tier"><small>💻 Słaby PC</small><b>120–180 FPS</b><span>zamiast ~45 FPS</span></span>
+        <span class="tier"><small>🖥️ Średni PC</small><b>280–420 FPS</b><span>zamiast ~120 FPS</span></span>
+        <span class="tier"><small>🚀 Dobry PC</small><b>500+ FPS</b><span>zamiast ~180 FPS</span></span>
+      </p>
+      <p class="fps-note">* Dokładna liczba klatek zależy od procesora, karty graficznej oraz ilości przydzielonego RAM-u.</p>
     </article>
 
     <article class="card c-half">
       <span class="tag">🔄 Zero aktualizacji ręcznych</span>
       <h3>Automatyczna synchronizacja paczki</h3>
       <p>Gdy dodamy nowe optymalizacje lub poprawki, Twój launcher sam pobierze je w tle przed startem gry. Nie musisz co chwilę pobierać nowego pliku instalacyjnego.</p>
-      <p style="margin-top:12px">Masz swoje ulubione mody? Wrzuć je do folderu <b>.faronclient/mods</b>, a uruchomią się razem z klientem.</p>
-    </article>
-  </p>
-
-  <hgroup id="start" class="sec-head">
-    <h2>Wejdź do gry w 30 sekund</h2>
-    <p>Bez instalatorów Javy i bez kombinowania z plikami.</p>
-  </hgroup>
-
-  <p class="bento">
-    <article class="card c-third">
-      <span class="step-num">1</span>
-      <h3>Pobierz plik .EXE</h3>
-      <p>Kliknij przycisk pobierania na górze strony i zapisz FaronClient.exe na komputerze.</p>
-    </article>
-
-    <article class="card c-third">
-      <span class="step-num">2</span>
-      <h3>Wybierz konto i RAM</h3>
-      <p>Wpisz swój nick lub zaloguj się przez Microsoft oraz ustaw suwakiem pamięć RAM.</p>
-    </article>
-
-    <article class="card c-third">
-      <span class="step-num">3</span>
-      <h3>Kliknij GRAJ</h3>
-      <p>Klient sam pobierze pliki 1.21.4, ustawi grafikę pod FPS i uruchomi grę.</p>
-    </article>
-  </p>
-</main>
-
-</body>
-</html>
