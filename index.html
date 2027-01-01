@@ -5,90 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FaronClient — Oficjalny Klient Minecraft 1.21.4</title>
 <style>
-:root{--bg:#020612;--card:rgba(10,19,46,.78);--b:rgba(56,189,248,.26);--a:#38bdf8;--a2:#2563eb;--t:#f8fafc;--m:#94a3b8}
+:root{--bg:#020510;--card:rgba(10,18,44,.75);--b:rgba(56,189,248,.28);--a:#38bdf8;--a2:#2563eb;--a3:#818cf8;--t:#f8fafc;--m:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;scroll-behavior:smooth}
-body{background:radial-gradient(circle at 18% 0%,#132e75 0%,#020612 52%),radial-gradient(circle at 85% 95%,#083344 0%,#020612 50%);color:var(--t);min-height:100vh;overflow-x:hidden;line-height:1.6;padding-bottom:90px}
-.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);background-size:46px 46px;pointer-events:none}
-@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 25px rgba(56,189,248,.45)}50%{box-shadow:0 0 48px rgba(56,189,248,.85)}}
-@keyframes textFlow{to{background-position:-200%}}
-@keyframes fillBar{from{width:0}}
+body{background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden;line-height:1.6;padding-bottom:100px}
+canvas{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 85%);pointer-events:none}
+.orb{position:fixed;width:620px;height:620px;border-radius:50%;filter:blur(150px);opacity:.28;z-index:-1;pointer-events:none;animation:drift 11s ease-in-out infinite alternate}
+.o1{background:#2563eb;top:-220px;left:-150px}
+.o2{background:#06b6d4;bottom:-220px;right:-150px;animation-delay:-5s}
 
-/* Nowa, idealnie wyśrodkowana nawigacja w jednej linii */
-header{position:sticky;top:18px;z-index:50;max-width:1060px;margin:0 auto;padding:0 20px}
-nav.bar{display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(22px);background:rgba(7,14,36,.82);border:1px solid rgba(56,189,248,.25);border-radius:20px;padding:12px 22px;box-shadow:0 16px 45px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
-.lg{font-size:20px;font-weight:900;letter-spacing:1px;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.lg-dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 0 12px #38bdf8;transform:rotate(45deg)}
-.lg span{color:var(--a);text-shadow:0 0 18px rgba(56,189,248,.6)}
-.ver{background:rgba(56,189,248,.14);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px;font-weight:800}
-.nl{display:inline-flex;gap:28px;align-items:center}
+@keyframes drift{to{transform:translate(100px,80px) scale(1.2)}}
+@keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 28px rgba(56,189,248,.5)}50%{box-shadow:0 0 52px rgba(56,189,248,.9)}}
+@keyframes textFlow{to{background-position:-200%}}
+
+header{position:sticky;top:18px;z-index:50;max-width:1080px;margin:0 auto;padding:0 20px}
+nav.bar{display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(22px);background:rgba(6,12,30,.85);border:1px solid rgba(56,189,248,.28);border-radius:20px;padding:12px 24px;box-shadow:0 16px 45px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1)}
+.lg{font-size:21px;font-weight:900;letter-spacing:1px;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.lg-dot{width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 0 14px #38bdf8;transform:rotate(45deg)}
+.lg span{color:var(--a);text-shadow:0 0 18px rgba(56,189,248,.65)}
+.ver{background:rgba(56,189,248,.15);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px;font-weight:800}
+.nl{display:inline-flex;gap:30px;align-items:center}
 .nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
 .nl a:hover{color:#fff}
-.ndl{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff!important;padding:10px 22px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 20px rgba(37,99,235,.55);transition:.25s}
-.ndl:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(56,189,248,.8)}
+.ndl{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff!important;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 20px rgba(37,99,235,.6);transition:.25s}
+.ndl:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(56,189,248,.85)}
 
-main{max-width:1060px;margin:0 auto;padding:0 20px}
-.hero{padding:88px 0 60px;text-align:center;animation:reveal .8s ease-out}
-.status-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(15,23,42,.88);border:1px solid var(--b);padding:7px 18px;border-radius:99px;font-size:13px;font-weight:600;color:#cbd5e1;margin-bottom:26px}
+main{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:84px 0 50px;text-align:center;animation:reveal .8s ease-out}
+.status-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(12,20,46,.9);border:1px solid var(--b);padding:7px 20px;border-radius:99px;font-size:13px;font-weight:600;color:#e2e8f0;margin-bottom:26px}
 .dot{width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 12px #4ade80}
-h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spacing:-1.5px;margin-bottom:22px}
+h1{font-size:clamp(44px,6.8vw,80px);font-weight:900;line-height:1.04;letter-spacing:-1.5px;margin-bottom:22px}
 .gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8,#38bdf8,#fff);background-size:200%;-webkit-background-clip:text;color:transparent;animation:textFlow 4s linear infinite}
-.sub{max-width:620px;margin:0 auto 38px;color:var(--m);font-size:18px}
-.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
-.bm{display:inline-flex;align-items:center;gap:10px;padding:19px 44px;border-radius:16px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--a2));animation:glowPulse 2.5s infinite;transition:.25s}
+.sub{max-width:630px;margin:0 auto 38px;color:var(--m);font-size:18px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.bm{display:inline-flex;align-items:center;gap:10px;padding:19px 46px;border-radius:16px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--a2));animation:glowPulse 2.4s infinite;transition:.25s}
 .bm:hover{transform:translateY(-4px) scale(1.03)}
-.bs{display:inline-flex;align-items:center;padding:19px 30px;border-radius:16px;font-size:16px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:.25s}
-.bs:hover{border-color:var(--a);background:rgba(56,189,248,.1);transform:translateY(-3px)}
+.bs{display:inline-flex;align-items:center;padding:19px 32px;border-radius:16px;font-size:16px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);transition:.25s}
+.bs:hover{border-color:var(--a);background:rgba(56,189,248,.12);transform:translateY(-3px)}
 
-/* Pasek statystyk z licznikiem pobrań na żywo */
-.stats-strip{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:28px;background:rgba(10,19,46,.75);border:1px solid var(--b);border-radius:18px;padding:14px 32px;backdrop-filter:blur(14px);margin-top:8px}
+.stats-strip{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:34px;background:rgba(9,17,42,.82);border:1px solid var(--b);border-radius:20px;padding:16px 38px;backdrop-filter:blur(16px);box-shadow:0 15px 40px rgba(0,0,0,.45)}
 .st-item{text-align:center}
-.st-item b{display:block;font-size:22px;font-weight:900;color:var(--a);text-shadow:0 0 15px rgba(56,189,248,.45)}
-.st-item small{font-size:12px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.st-item b{display:block;font-size:24px;font-weight:900;color:var(--a);text-shadow:0 0 18px rgba(56,189,248,.5)}
+.st-item small{font-size:11px;color:var(--m);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
 
-.sec-head{margin:75px 0 36px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
-.sec-head h2{font-size:32px;font-weight:800;letter-spacing:-.5px}
+/* 3D Podgląd Launchera */
+.mk-wrap{margin:54px auto 0;max-width:920px;perspective:1200px}
+.mk{background:linear-gradient(160deg,#0c183d,#04091c);border:1px solid rgba(56,189,248,.35);border-radius:24px;box-shadow:0 35px 95px rgba(0,0,0,.85),0 0 60px rgba(56,189,248,.18);overflow:hidden;text-align:left;transition:transform .15s ease-out}
+.mk-top{background:#030714;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+.mk-dots{display:inline-flex;gap:8px}.mk-dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.mk-body{display:grid;grid-template-columns:200px 1fr;min-height:280px}
+.mk-side{background:rgba(8,16,42,.8);padding:20px 14px;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:8px}
+.mk-tab{padding:10px 14px;border-radius:11px;font-size:13px;font-weight:600;color:var(--m)}
+.mk-tab.on{background:linear-gradient(90deg,rgba(37,99,235,.8),rgba(56,189,248,.18));color:#fff;border-left:3px solid var(--a)}
+.mk-main{padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at top right,rgba(37,99,235,.38),transparent 65%)}
+.mk-banner{background:linear-gradient(125deg,rgba(29,78,216,.65),rgba(12,24,62,.7));border:1px solid rgba(125,211,252,.25);border-radius:18px;padding:24px}
+.mk-play{display:inline-block;margin-top:14px;background:linear-gradient(135deg,#38bdf8,#2563eb);padding:10px 28px;border-radius:11px;font-weight:800;font-size:13px;box-shadow:0 6px 20px rgba(37,99,235,.5)}
+.mk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.mk-c{background:rgba(4,9,26,.7);border:1px solid rgba(255,255,255,.07);padding:14px;border-radius:14px}
+.mk-c small{color:var(--m);display:block;font-size:11px}.mk-c b{color:var(--a);font-size:15px}
+
+/* Sekcje Bento */
+.sec-head{margin:85px 0 36px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.sec-head h2{font-size:34px;font-weight:900;letter-spacing:-.5px}
 .sec-head p{color:var(--m);font-size:15px}
 
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-.card{background:var(--card);border:1px solid var(--b);border-radius:24px;padding:30px;backdrop-filter:blur(16px);transition:transform .3s,border-color .3s,box-shadow .3s}
-.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 20px 45px rgba(0,0,0,.6),0 0 28px rgba(56,189,248,.22)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--b);border-radius:24px;padding:30px;backdrop-filter:blur(16px);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(450px circle at var(--x,50%) var(--y,50%),rgba(56,189,248,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.75);box-shadow:0 22px 50px rgba(0,0,0,.65)}
 
-.c-big{grid-column:span 7;background:linear-gradient(145deg,rgba(29,78,216,.3),rgba(10,19,46,.88))}
+.c-big{grid-column:span 7;background:linear-gradient(145deg,rgba(29,78,216,.32),rgba(10,18,44,.9))}
 .c-med{grid-column:span 5}
 .c-half{grid-column:span 6}
 .c-third{grid-column:span 4}
 
-.tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--a);background:rgba(56,189,248,.12);border:1px solid var(--b);padding:4px 11px;border-radius:8px;margin-bottom:16px}
+.tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--a);background:rgba(56,189,248,.12);border:1px solid var(--b);padding:4px 12px;border-radius:8px;margin-bottom:16px}
 .card h3{font-size:21px;font-weight:800;margin-bottom:10px;color:#fff}
 .card p{color:var(--m);font-size:15px}
 
-.fps-row{margin-top:18px}
+/* Interaktywny kalkulator FPS */
+.pc-tabs{display:flex;gap:8px;margin:16px 0 18px}
+.pc-btn{flex:1;padding:10px 8px;border-radius:12px;border:1px solid rgba(56,189,248,.22);background:rgba(4,9,24,.7);color:var(--m);font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.pc-btn:hover{border-color:var(--a);color:#fff}
+.pc-btn.act{background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(37,99,235,.4));border-color:var(--a);color:#fff;box-shadow:0 0 18px rgba(56,189,248,.25)}
 .fps-lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:7px}
-.fps-track{height:14px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:16px}
-.fps-faron{width:95%;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 18px rgba(56,189,248,.7);animation:fillBar 1.5s ease-out}
-.fps-van{width:31%;height:100%;background:#475569;animation:fillBar 1.5s ease-out}
+.fps-track{height:15px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.fps-faron{width:92%;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 18px rgba(56,189,248,.75);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.fps-van{width:30%;height:100%;background:#475569;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.fps-note{margin-top:10px;font-size:12px!important;color:#64748b!important}
 
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.tier{background:rgba(4,9,24,.75);border:1px solid rgba(56,189,248,.2);border-radius:14px;padding:12px 8px;text-align:center;transition:.25s}
-.tier:hover{border-color:var(--a);transform:translateY(-2px)}
-.tier small{display:block;font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;margin-bottom:4px}
-.tier b{display:block;font-size:15px;color:var(--a);margin-bottom:2px}
-.tier span{display:block;font-size:11px;color:#64748b}
-.fps-note{margin-top:12px;font-size:12px!important;color:#64748b!important}
-
-.step-num{font-size:14px;font-weight:900;color:var(--bg);background:var(--a);width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 16px rgba(56,189,248,.6)}
+.step-num{font-size:14px;font-weight:900;color:var(--bg);background:var(--a);width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 18px rgba(56,189,248,.65)}
 
 @media(max-width:860px){
   .c-big,.c-med,.c-half,.c-third{grid-column:span 12}
-  .nl{display:none}
-  .tiers{grid-template-columns:1fr}
+  .nl,.mk-side{display:none}
+  .mk-body{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
+<canvas id="c"></canvas>
 <span class="grid-bg"></span>
+<span class="orb o1"></span>
+<span class="orb o2"></span>
 
 <header>
   <nav class="bar">
@@ -96,51 +118,3 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spac
     <span class="nl">
       <a href="#mozliwosci">Możliwości</a>
       <a href="#wydajnosc">Wydajność</a>
-      <a href="#start">Jak zacząć</a>
-    </span>
-    <a id="dl1" href="#" download="FaronClient.exe" class="ndl">⬇ Pobierz</a>
-  </nav>
-</header>
-
-<main>
-  <section class="hero">
-    <span class="status-chip"><span class="dot"></span> Wersja 1.21.4 gotowa do gry • Wbudowany FaronBoost</span>
-    <h1>Nowy poziom gry z<br><span class="gr">FARON CLIENT</span></h1>
-    <p class="sub">Lekki, błyskawiczny klient stworzony pod maksymalne FPS-y i czyste PvP. Uruchamiasz jednym kliknięciem bez ręcznego wgrywania modów.</p>
-    <p class="cta">
-      <a id="dl2" href="#" download="FaronClient.exe" class="bm">⬇ Pobierz FaronClient (.EXE)</a>
-      <a href="#mozliwosci" class="bs">Zobacz co potrafi</a>
-    </p>
-    <span class="stats-strip">
-      <span class="st-item"><b id="dl-count">...</b><small>Pobrań klienta</small></span>
-      <span class="st-item"><b>1.21.4</b><small>Wersja gry</small></span>
-      <span class="st-item"><b>100%</b><small>Darmowy</small></span>
-    </span>
-  </section>
-
-  <hgroup id="mozliwosci" class="sec-head">
-    <h2>Zbudowany pod przewagę</h2>
-    <p>Każdy element klienta został zaprojektowany dla płynności i wygody.</p>
-  </hgroup>
-
-  <section class="bento">
-    <article class="card c-big">
-      <span class="tag">⚡ Silnik FaronBoost</span>
-      <h3>Autorski moduł pod prawym Shiftem</h3>
-      <p>Wbudowane menu FaronBoost oraz starannie dobrana paczka optymalizacyjna wyciskają maksimum klatek na sekundę nawet podczas dynamicznych walk i dużej liczby graczy na ekranie.</p>
-    </article>
-
-    <article class="card c-med">
-      <span class="tag">🔐 Dwa tryby kont</span>
-      <h3>Premium & Non-Premium</h3>
-      <p>Zaloguj się oficjalnym kontem Microsoft jednym kliknięciem albo wpisz własny nick i graj offline bez żadnego zakładania kont.</p>
-    </article>
-
-    <article id="wydajnosc" class="card c-half">
-      <span class="tag">📈 Test Wydajności</span>
-      <h3>Ponad 3x więcej FPS w grze</h3>
-      <p>Przykładowy wynik klatek na sekundę na tej samej konfiguracji:</p>
-      <p class="fps-row">
-        <span class="fps-lbl"><span>FaronClient 1.21.4</span><span style="color:#38bdf8">~480 FPS</span></span>
-        <span class="fps-track" style="display:block"><span class="fps-faron" style="display:block"></span></span>
-        <span class="fps-lbl"><span style="color:#94a3b8">Zwykły Minecraft</span><span style="color:#94a3b8">~145 FPS</span></span>
