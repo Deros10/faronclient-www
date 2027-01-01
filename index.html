@@ -3,46 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FaronClient — Klient PvP 1.21.4</title>
+<title>FaronClient — Oficjalny Klient Minecraft 1.21.4</title>
 <style>
-:root{--bg:#020510;--c:rgba(10,18,46,.78);--b:rgba(56,189,248,.32);--a:#38bdf8;--a2:#2563eb;--t:#f8fafc;--m:#94a3b8}
+:root{--bg:#020510;--c:rgba(10,18,46,.74);--b:rgba(56,189,248,.3);--a:#38bdf8;--a2:#2563eb;--t:#f8fafc;--m:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
-body{background:radial-gradient(circle at 18% 0%,#132e75 0%,var(--bg) 52%),radial-gradient(circle at 85% 95%,#083344 0%,var(--bg) 50%);color:var(--t);min-height:100vh;padding:18px 20px 80px;line-height:1.6}
-nav{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(22px);background:rgba(5,10,28,.85);border:1px solid var(--b);border-radius:20px;padding:12px 24px;position:sticky;top:16px;z-index:50}
-.lg{font-size:21px;font-weight:900;color:#fff;text-decoration:none}.lg span{color:var(--a)}
-.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block}
-main{max-width:1060px;margin:0 auto;text-align:center}
-.hero{padding:80px 0 40px}
-h1{font-size:clamp(44px,6.8vw,76px);font-weight:900;line-height:1.05;margin-bottom:20px}
-.gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8);-webkit-background-clip:text;color:transparent}
-.sub{max-width:620px;margin:0 auto 36px;color:var(--m);font-size:18px}
-.bm{padding:19px 46px;font-size:18px;border-radius:16px;margin:6px}
-.safe{max-width:760px;margin:34px auto 0;background:rgba(14,28,68,.88);border:1px solid rgba(74,222,128,.4);border-radius:22px;padding:24px;text-align:left;color:var(--m);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:50px;text-align:left}
-article{background:var(--c);border:1px solid var(--b);border-radius:22px;padding:26px}
-article h3{margin-bottom:8px}article p{color:var(--m);font-size:15px}
+body{background:var(--bg);color:var(--t);min-height:100vh;padding:18px 20px 90px;line-height:1.6;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.grid-bg{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 85%);pointer-events:none}
+.aura{position:fixed;width:650px;height:650px;border-radius:50%;filter:blur(150px);opacity:.3;z-index:-2;pointer-events:none;animation:fa 12s ease-in-out infinite alternate}
+.au1{background:#2563eb;top:-220px;left:-150px}.au2{background:#06b6d4;bottom:-220px;right:-150px;animation-delay:-6s}
+@keyframes fa{to{transform:translate(90px,70px) scale(1.2)}}
+@keyframes gp{0%,100%{box-shadow:0 0 28px rgba(56,189,248,.5)}50%{box-shadow:0 0 52px rgba(56,189,248,.9)}}
+@keyframes ts{to{background-position:-200%}}
+nav{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(22px);background:rgba(5,10,28,.82);border:1px solid var(--b);border-radius:20px;padding:12px 24px;position:sticky;top:16px;z-index:50;box-shadow:0 16px 45px rgba(0,0,0,.65)}
+.lg{font-size:21px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.gem{width:11px;height:11px;background:linear-gradient(135deg,#38bdf8,#818cf8);border-radius:3px;transform:rotate(45deg);box-shadow:0 0 14px #38bdf8}
+.lg span{color:var(--a)}.ver{background:rgba(56,189,248,.16);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px;font-weight:800}
+.nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px;margin:0 15px;transition:.2s}.nl a:hover{color:#fff}
+.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block;transition:.25s;cursor:pointer}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(56,189,248,.75)}
+main{max-width:1060px;margin:0 auto}
+.hero{text-align:center;padding:80px 0 40px}
+.chip{display:inline-flex;align-items:center;gap:9px;background:rgba(10,18,46,.88);border:1px solid var(--b);padding:7px 20px;border-radius:99px;font-size:13px;font-weight:600;color:#e2e8f0;margin-bottom:24px}
+.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 12px #4ade80}
+h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spacing:-1.5px;margin-bottom:20px}
+.gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8,#38bdf8,#fff);background-size:200%;-webkit-background-clip:text;color:transparent;animation:ts 4s linear infinite}
+.sub{max-width:630px;margin:0 auto 36px;color:var(--m);font-size:18px}
+.bm{padding:19px 46px;font-size:18px;border-radius:16px;animation:gp 2.4s infinite;margin:6px}
+.bs{padding:19px 32px;font-size:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);margin:6px}
+.stats{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:36px;background:var(--c);border:1px solid var(--b);border-radius:20px;padding:16px 40px;margin-top:26px;backdrop-filter:blur(18px)}
+.stats b{display:block;font-size:25px;font-weight:900;color:var(--a);text-shadow:0 0 18px rgba(56,189,248,.5)}
+.stats small{font-size:11px;color:var(--m);text-transform:uppercase;font-weight:700;letter-spacing:.7px}
+.safe{max-width:780px;margin:34px auto 0;background:linear-gradient(145deg,rgba(14,28,68,.88),rgba(7,14,36,.92));border:1px solid rgba(74,222,128,.38);border-radius:22px;padding:24px 28px;text-align:left;backdrop-filter:blur(18px)}
+.safe-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.safe-badge{font-size:12px;font-weight:800;color:#4ade80;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:4px 12px;border-radius:99px}
+.vt-btn{font-size:13px;font-weight:700;color:#fff;background:rgba(56,189,248,.18);border:1px solid var(--b);padding:7px 15px;border-radius:10px;text-decoration:none;transition:.2s}.vt-btn:hover{background:rgba(56,189,248,.35)}
+.safe p{color:var(--m);font-size:14px;margin-bottom:12px}
+.safe-steps{display:flex;gap:12px;flex-wrap:wrap}
+.s-pill{flex:1;min-width:210px;background:rgba(3,7,20,.75);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;font-size:13px;color:#e2e8f0}
+.s-pill b{color:var(--a)}
+h2{font-size:34px;font-weight:900;margin:72px 0 28px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:28px;backdrop-filter:blur(18px);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.tag{font-size:11px;font-weight:800;color:var(--a);background:rgba(56,189,248,.14);border:1px solid var(--b);padding:4px 12px;border-radius:9px;display:inline-block;margin-bottom:14px}
+.card h3{font-size:20px;font-weight:800;margin-bottom:10px}.card p{color:var(--m);font-size:15px}
+.tabs{display:flex;gap:10px;margin:16px 0}
+.tb{flex:1;padding:11px;border-radius:12px;border:1px solid var(--b);background:rgba(4,9,24,.75);color:var(--m);font-weight:700;cursor:pointer;transition:.2s}.tb:hover{color:#fff;border-color:var(--a)}
+.tb.on{background:linear-gradient(135deg,rgba(56,189,248,.28),rgba(37,99,235,.45));border-color:var(--a);color:#fff}
+.bar{height:15px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:7px 0 16px}
+.fill{height:100%;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 18px rgba(56,189,248,.75);transition:width .45s}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.nl{display:none}.stats{gap:20px;padding:14px 22px}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas><span class="grid-bg"></span><span class="aura au1"></span><span class="aura au2"></span>
 <nav>
-  <a href="#" class="lg">FARON<span>CLIENT</span></a>
-  <a href="https://github.com/Deros10/faronclient-paczka/releases/download/v1/FaronClient.exe" class="btn">⬇ Pobierz</a>
+  <a href="#" class="lg"><i class="gem"></i>FARON<span>CLIENT</span><span class="ver">1.21.4+</span></a>
+  <span class="nl"><a href="#funkcje">Możliwości</a><a href="#fps">Wydajność</a><a href="#start">Instalacja</a></span>
+  <a id="d1" class="btn">⬇ Pobierz</a>
 </nav>
 <main>
   <header class="hero">
+    <span class="chip"><i class="dot"></i> Startujemy od 1.21.4 • Kolejne wersje już wkrótce!</span>
     <h1>Nowy poziom gry z<br><span class="gr">FARON CLIENT</span></h1>
-    <p class="sub">Lekki klient Minecraft 1.21.4+ stworzony pod maksymalne FPS-y, czyste PvP i szybki start bez ręcznego wgrywania modów.</p>
-    <a href="https://github.com/Deros10/faronclient-paczka/releases/download/v1/FaronClient.exe" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a>
-    <article class="safe">
-      <strong style="color:#4ade80">🛡️ Bezpieczny plik (100% czysty kod)</strong><br><br>
-      Jeśli Windows wyświetli okno SmartScreen (brak płatnego certyfikatu Microsoft), kliknij <b>„Więcej informacji”</b>, a następnie <b>„Uruchom mimo to”</b>.
-    </article>
+    <p class="sub">Lekki, błyskawiczny klient stworzony pod maksymalne FPS-y i czyste PvP. Uruchamiasz jednym kliknięciem bez ręcznego wgrywania modów.</p>
+    <div><a id="d2" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a><a href="#funkcje" class="btn bs">Zobacz funkcje</a></div>
+    <div class="stats">
+      <div><b id="cnt">0</b><small>Pobrań klienta</small></div>
+      <div><b>1.21.4+</b><small>Wkrótce kolejne wersje</small></div>
+      <div><b>100%</b><small>Darmowy</small></div>
+    </div>
+    <div class="safe">
+      <div class="safe-top">
+        <span class="safe-badge">🛡️ 100% Czysty kod • Zweryfikowany plik</span>
+        <a id="vt" target="_blank" class="vt-btn">🔍 Sprawdź raport VirusTotal</a>
+      </div>
+      <p>Windows może wyświetlić niebieskie okno <b>SmartScreen</b>, ponieważ FaronClient jest darmowym projektem bez płatnego certyfikatu Microsoft (~1500 zł/rok). Aby włączyć grę:</p>
+      <div class="safe-steps">
+        <div class="s-pill"><b>Krok 1:</b> Kliknij <b>„Więcej informacji”</b> w oknie Windows</div>
+        <div class="s-pill"><b>Krok 2:</b> Kliknij przycisk <b>„Uruchom mimo to”</b> na dole</div>
+      </div>
+    </div>
   </header>
-  <section class="grid">
-    <article><h3>⚡ Wbudowany FaronBoost</h3><p>Moduł pod prawym Shiftem oraz zestaw optymalizacji zapewniają płynną rozgrywkę i wysoki FPS.</p></article>
-    <article><h3>🔐 Premium & Non-Premium</h3><p>Zaloguj się przez konto Microsoft albo wpisz własny nick i graj w trybie offline.</p></article>
-    <article><h3>🔄 Automatyczne aktualizacje</h3><p>Nowe wersje i poprawki pobierają się same w tle. Własne mody możesz wrzucać do <b>.faronclient/mods</b>.</p></article>
-  </section>
-</main>
-</body>
-</html>
+
+  <h2 id="funkcje">Zbudowany pod przewagę</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">⚡ FaronBoost</span><h3>Autorski moduł pod prawym Shiftem</h3><p>Wbudowane menu FaronBoost oraz starannie dobrana paczka optymalizacyjna wyciskają maksimum FPS podczas dynamicznych walk.</p></div>
+    <div class="card"><span class="tag">🔐 Konta</span><h3>Premium & Non-Premium</h3><p>Zaloguj się oficjalnym kontem Microsoft jednym kliknięciem albo wpisz własny nick i graj offline bez żadnego zakładania kont.</p></div>
+    <div class="card"><span class="tag">🔄 Auto-Update</span><h3>Automatyczna synchronizacja</h3><p>Nowe wersje gry, optymalizacje i poprawki pobierają się same w tle przed startem. Możesz też dorzucać własne mody do <b>.faronclient/mods</b>.</p></div>
+  </div>
+
+  <h2 id="fps">Kalkulator wydajności FPS</h2>
+  <div class="card" style="max-width:740px;margin:0 auto">
+    <p>Wybierz swój sprzęt, aby zobaczyć szacowany skok FPS (wynik zależy od podzespołów i ilości RAM):</p>
+    <div class="tabs">
+      <button class="tb" data-f="165" data-v="45" data-fw="65" data-vw="20">💻 Słaby PC</button>
+      <button class="tb on" data-f="420" data-v="135" data-fw="88" data-vw="30">🖥️ Średni PC</button>
+      <button class="tb" data-f="680" data-v="190" data-fw="97" data-vw="35">🚀 Dobry PC</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-weight:700"><span>FaronClient 1.21.4</span><span id="fv" style="color:var(--a)">~420 FPS</span></div>
+    <div class="bar"><div id="fb" class="fill" style="width:88%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--m)"><span>Zwykły Minecraft</span><span id="vv">~135 FPS</span></div>
