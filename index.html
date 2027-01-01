@@ -5,89 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FaronClient — Oficjalny Klient Minecraft 1.21.4</title>
 <style>
-:root{--bg:#040817;--card:rgba(13,24,56,.7);--b:rgba(56,189,248,.25);--a:#38bdf8;--a2:#2563eb;--t:#f0f6ff;--m:#94a9cc}
+:root{--bg:#040817;--card:rgba(13,24,56,.75);--b:rgba(56,189,248,.25);--a:#38bdf8;--a2:#2563eb;--t:#f0f6ff;--m:#94a9cc}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.6}
-canvas{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.gl{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(130px);opacity:.25;z-index:-1;pointer-events:none;animation:fg 12s ease-in-out infinite alternate}
-@keyframes fg{to{transform:translate(70px,50px) scale(1.15)}}
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(4,8,23,.8);border-bottom:1px solid rgba(255,255,255,.07)}
-.nw{max-width:1160px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-.lg{font-size:22px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:10px}.lg span{color:var(--a)}
-.bdg{background:rgba(56,189,248,.15);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px}
-.nl{display:flex;gap:24px;align-items:center}.nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px;transition:.2s}.nl a:hover{color:#fff}
-.ndl{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff!important;padding:9px 20px;border-radius:10px;box-shadow:0 4px 20px rgba(37,99,235,.45)}
-.cnt{max-width:1160px;margin:0 auto;padding:0 24px}
-.hero{padding:75px 0 50px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.1);border:1px solid var(--b);padding:6px 16px;border-radius:99px;font-size:13px;font-weight:600;color:var(--a);margin-bottom:22px}
-.dot{width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 10px #4ade80;animation:pl 2s infinite}@keyframes pl{50%{opacity:.4;transform:scale(1.3)}}
-h1{font-size:clamp(42px,6vw,70px);font-weight:900;line-height:1.08;margin-bottom:18px}
-.gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8,#38bdf8,#fff);background-size:200%;-webkit-background-clip:text;color:transparent;animation:st 5s linear infinite}@keyframes st{to{background-position:-200%}}
-.sub{max-width:640px;color:var(--m);font-size:18px;margin-bottom:34px}
-.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
-.bm{display:inline-flex;align-items:center;gap:10px;padding:18px 42px;border-radius:16px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 12px 35px rgba(37,99,235,.55);transition:.25s}.bm:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 45px rgba(56,189,248,.7)}
-.bs{display:inline-flex;align-items:center;padding:18px 28px;border-radius:16px;font-size:16px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:.25s}.bs:hover{border-color:var(--a);background:rgba(255,255,255,.1)}
+body{background:radial-gradient(circle at 20% 0%,#122b6e 0%,#040817 55%),radial-gradient(circle at 85% 90%,#083344 0%,#040817 50%);color:var(--t);min-height:100vh;line-height:1.6}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(4,8,23,.82);border-bottom:1px solid rgba(255,255,255,.07)}
+.nw{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.lg{font-size:22px;font-weight:900;letter-spacing:1px}.lg span{color:var(--a)}
+.bdg{background:rgba(56,189,248,.15);border:1px solid var(--b);color:var(--a);font-size:11px;padding:3px 10px;border-radius:99px;margin-left:8px}
+.nl{display:flex;gap:24px;align-items:center}.nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px}.nl a:hover{color:#fff}
+.ndl{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff!important;padding:9px 22px;border-radius:10px;box-shadow:0 4px 20px rgba(37,99,235,.45)}
+main{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{padding:85px 0 60px;text-align:center}
+.pill{display:inline-block;background:rgba(56,189,248,.12);border:1px solid var(--b);padding:6px 18px;border-radius:99px;font-size:13px;font-weight:600;color:var(--a);margin-bottom:24px}
+h1{font-size:clamp(42px,6vw,72px);font-weight:900;line-height:1.08;margin-bottom:20px}
+.gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8,#38bdf8,#fff);background-size:200%;-webkit-background-clip:text;color:transparent;animation:st 4s linear infinite}@keyframes st{to{background-position:-200%}}
+.sub{max-width:640px;margin:0 auto 38px;color:var(--m);font-size:18px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.bm{display:inline-block;padding:18px 44px;border-radius:16px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 12px 35px rgba(37,99,235,.55);transition:.25s}.bm:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 45px rgba(56,189,248,.75)}
+.bs{display:inline-block;padding:18px 30px;border-radius:16px;font-size:16px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:.25s}.bs:hover{border-color:var(--a);background:rgba(255,255,255,.1)}
 .meta{font-size:13px;color:#6e85ad}
-.mk{margin-top:50px;width:100%;max-width:900px;background:linear-gradient(160deg,#0b1638,#050b22);border:1px solid rgba(125,211,252,.3);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.85),0 0 50px rgba(56,189,248,.15);overflow:hidden;text-align:left}
-.mb{background:#04091c;padding:12px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}.mb i{width:11px;height:11px;border-radius:50%;display:inline-block}
-.mbody{display:grid;grid-template-columns:190px 1fr;min-height:290px}
-.mside{background:rgba(10,20,51,.7);padding:18px 12px;border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;gap:8px}
-.mi{padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--m)}.mi.act{background:linear-gradient(90deg,rgba(37,99,235,.7),rgba(56,189,248,.15));color:#fff;border-left:3px solid var(--a)}
-.mmain{padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at top right,rgba(37,99,235,.35),transparent 60%)}
-.mhero{background:linear-gradient(120deg,rgba(29,78,216,.6),rgba(14,28,66,.6));border:1px solid rgba(125,211,252,.2);border-radius:16px;padding:22px}
-.mbtn{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#38bdf8,#2563eb);padding:9px 24px;border-radius:10px;font-weight:800;font-size:13px}
-.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.mst{background:rgba(5,11,34,.65);border:1px solid rgba(255,255,255,.06);padding:12px;border-radius:12px}.mst small{color:var(--m);display:block;font-size:11px}.mst b{color:var(--a);font-size:15px}
-.blk{padding:70px 0}.ttl{text-align:center;margin-bottom:44px}.ttl h2{font-size:34px;font-weight:800;margin-bottom:8px}.ttl p{color:var(--m)}
-.grd{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.crd{background:var(--card);border:1px solid var(--b);border-radius:20px;padding:26px;backdrop-filter:blur(12px);transition:.3s}.crd:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.ico{width:46px;height:46px;border-radius:12px;background:rgba(56,189,248,.12);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
-.crd h3{font-size:18px;margin-bottom:8px}.crd p{color:var(--m);font-size:14px}
-.fps{background:var(--card);border:1px solid var(--b);border-radius:24px;padding:36px;max-width:800px;margin:0 auto}
-.brow{margin-bottom:22px}.blab{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
-.bbg{height:16px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
-.bf1{width:94%;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 18px rgba(56,189,248,.6)}
-.bf2{width:32%;height:100%;background:#475569}
-footer{border-top:1px solid rgba(255,255,255,.06);padding:36px 24px;text-align:center;color:#64748b;font-size:13px}
-@media(max-width:768px){.mbody{grid-template-columns:1fr}.mside{display:none}.nl a:not(.ndl){display:none}}
+.ttl{text-align:center;margin:70px 0 40px}.ttl h2{font-size:34px;font-weight:800;margin-bottom:8px}.ttl p{color:var(--m)}
+.grd{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+article{background:var(--card);border:1px solid var(--b);border-radius:20px;padding:28px;backdrop-filter:blur(12px);transition:.3s}
+article:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 20px 45px rgba(0,0,0,.55)}
+.ico{font-size:28px;margin-bottom:14px;display:block}
+article h3{font-size:19px;margin-bottom:8px;color:#fff}
+article p{color:var(--m);font-size:15px}
+.fps{background:var(--card);border:1px solid var(--b);border-radius:24px;padding:36px;max-width:780px;margin:0 auto}
+.bar-t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.bar{height:16px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:24px}
+.f1{width:94%;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 18px rgba(56,189,248,.6)}
+.f2{width:32%;height:100%;background:#475569}
+.num{font-size:34px;font-weight:900;color:var(--a);margin-bottom:8px;display:block}
+footer{border-top:1px solid rgba(255,255,255,.07);margin-top:80px;padding:36px 24px;text-align:center;color:#64748b;font-size:13px}
+@media(max-width:768px){.nl a:not(.ndl){display:none}}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="gl" style="background:#2563eb;top:-200px;left:-150px"></div>
-<div class="gl" style="background:#06b6d4;bottom:-200px;right:-150px;animation-delay:-6s"></div>
-<div id="app"></div>
-<script>
-const DL = 'https://' + 'https://github.com';
-const feats = [
-  ['⚡','Wbudowany FaronBoost','Autorski moduł pod prawym Shiftem oraz starannie dobrana paczka optymalizacyjna zapewniająca stabilne FPS-y.'],
-  ['🔐','Premium i Non-Premium','Zaloguj się jednym kliknięciem przez oficjalne konto Microsoft albo wpisz własny nick i graj offline.'],
-  ['🔄','Automatyczne aktualizacje','Najnowsze poprawki, mody i optymalizacje pobierają się same przed startem gry bez pobierania nowego launchera.'],
-  ['🎨','Gotowa konfiguracja Pro','Od pierwszego uruchomienia masz ustawioną grafikę, cząsteczki i animacje pod najwyższą wydajność.'],
-  ['🧩','Wsparcie własnych modów','Chcesz dorzucić minimapę lub ReplayModa? Wrzuć je do folderu .faronclient/mods, a klient uruchomi je razem z paczką.'],
-  ['🚀','Zero instalatorów','Pobierasz jeden lekki plik .EXE, uruchamiasz, wpisujesz nick i klikasz GRAJ. Reszta dzieje się automatycznie.']
-];
-const steps = [
-  ['01','Pobierz FaronClient.exe','Kliknij przycisk pobierania na górze strony i zapisz plik na Pulpicie.'],
-  ['02','Wpisz nick lub zaloguj się','Uruchom program, wybierz ilość RAM, wpisz swój nick lub połącz konto Microsoft.'],
-  ['03','Kliknij GRAJ','Launcher automatycznie pobierze pliki gry, załaduje FaronBoost i uruchomi Minecrafta.']
-];
-document.getElementById('app').innerHTML = `
-<header><div class="nw"><div class="lg">FARON<span>CLIENT</span> <span class="bdg">1.21.4</span></div>
-<nav class="nl"><a href="#funkcje">Funkcje</a><a href="#fps">Wydajność</a><a href="#instalacja">Instalacja</a><a href="${DL}" class="ndl">Pobierz</a></nav></div></header>
-<main class="cnt">
-  <div class="hero">
-    <div class="pill"><span class="dot"></span> Wersja 1.21.4 dostępna — Pełne wsparcie FaronBoost</div>
+
+<header>
+  <p class="nw">
+    <span class="lg">FARON<span>CLIENT</span><span class="bdg">1.21.4</span></span>
+    <nav class="nl">
+      <a href="#funkcje">Funkcje</a>
+      <a href="#fps">Wydajność</a>
+      <a href="#instalacja">Instalacja</a>
+      <a id="dl1" href="https://github.com" class="ndl">Pobierz</a>
+    </nav>
+  </p>
+</header>
+
+<main>
+  <header class="hero" style="position:static;background:none;border:0">
+    <span class="pill">● Wersja 1.21.4 dostępna — Pełne wsparcie FaronBoost</span>
     <h1>Zdominuj grę z<br><span class="gr">FARON CLIENT</span></h1>
     <p class="sub">Nowoczesny, lekki klient do Minecrafta stworzony z myślą o maksymalnych FPS-ach, płynnym PvP i błyskawicznym starcie — bez zbędnej konfiguracji.</p>
-    <div class="cta"><a href="${DL}" class="bm">⬇ Pobierz FaronClient (.EXE)</a><a href="#funkcje" class="bs">Poznaj funkcje</a></div>
-    <div class="meta">Windows 10 / 11 • Darmowy • Obsługuje konta Premium oraz Non-Premium</div>
-    <div class="mk">
-      <div class="mb"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i><span style="margin-left:10px;font-size:12px;color:#64748b">FaronClient Launcher</span></div>
-      <div class="mbody">
-        <div class="mside"><div class="mi act">⌂ Strona główna</div><div class="mi">▤ Serwery</div><div class="mi">✦ Personalizacja</div><div class="mi">▣ Narzędzia</div><div class="mi">⚙ Ustawienia</div></div>
-        <div class="mmain">
-          <div class="mhero"><h3 style="font-size:22px;font-weight:900">FARON CLIENT 1.21.4</h3><p style="font-size:13px;color:#cbd5e1;margin-top:4px">Wbudowany moduł FaronBoost, automatyczne aktualizacje i gotowe ustawienia pod FPS.</p><div class="mbtn">▶ GRAJ TERAZ</div></div>
-          <div class="mstats">
-            <div class="mst"><small>SILNIK</small><b>FaronBoost + Fabric</b></div>
-            <div class="mst"><small>LOGOWANIE</small><b>Premium & Offline</b></div>
+    <p class="cta">
+      <a id="dl2" href="https://github.com" class="bm">⬇ Pobierz FaronClient (.EXE)</a>
+      <a href="#funkcje" class="bs">Poznaj funkcje</a>
+    </p>
+    <p class="meta">Windows 10 / 11 • Darmowy • Obsługuje konta Premium oraz Non-Premium</p>
+  </header>
+
+  <hgroup id="funkcje" class="ttl">
+    <h2>Dlaczego warto wybrać FaronClient?</h2>
+    <p>Wszystko, czego potrzebujesz do płynnej rozgrywki, zamknięte w jednym lekkim programie.</p>
+  </hgroup>
+
+  <p class="grd">
+    <article><span class="ico">⚡</span><h3>Wbudowany FaronBoost</h3><p>Autorski moduł pod prawym Shiftem oraz starannie dobrana paczka optymalizacyjna zapewniająca stabilne klatki nawet podczas dużych walk.</p></article>
+    <article><span class="ico">🔐</span><h3>Premium i Non-Premium</h3><p>Zaloguj się jednym kliknięciem przez oficjalne konto Microsoft albo wpisz własny nick i wejdź do gry w trybie offline w kilka sekund.</p></article>
+    <article><span class="ico">🔄</span><h3>Automatyczne aktualizacje</h3><p>Nie musisz pobierać nowego launchera co tydzień. Najnowsze poprawki, mody i optymalizacje pobierają się automatycznie przed startem gry.</p></article>
+    <article><span class="ico">🎨</span><h3>Gotowa konfiguracja Pro</h3><p>Od pierwszego uruchomienia masz idealnie skonfigurowane ustawienia graficzne, cząsteczki i animacje pod najwyższą wydajność.</p></article>
+    <article><span class="ico">🧩</span><h3>Wsparcie własnych modów</h3><p>Chcesz dorzucić swoją minimapę lub ReplayModa? Wrzuć je do folderu .faronclient/mods, a klient uruchomi je razem z paczką.</p></article>
+    <article><span class="ico">🚀</span><h3>Zero instalatorów</h3><p>Pobierasz jeden lekki plik .EXE, uruchamiasz, wpisujesz nick i klikasz GRAJ. Launcher sam przygotuje całą resztę w tle.</p></article>
+  </p>
+
+  <hgroup id="fps" class="ttl">
+    <h2>Skok wydajności w grze</h2>
+    <p>Porównanie średniej liczby klatek na sekundę (FPS) na tej samej konfiguracji sprzętowej.</p>
+  </hgroup>
+
+  <article class="fps">
+    <p class="bar-t"><span>FaronClient 1.21.4 (FaronBoost)</span><span style="color:#38bdf8">~480 FPS</span></p>
+    <p class="bar"><span class="f1" style="display:block"></span></p>
+    <p class="bar-t"><span>Zwykły Minecraft (Vanilla 1.21.4)</span><span style="color:#94a9cc">~145 FPS</span></p>
+    <p class="bar" style="margin-bottom:0"><span class="f2" style="display:block"></span></p>
+  </article>
+
+  <hgroup id="instalacja" class="ttl">
+    <h2>Jak zacząć grać w 3 krokach?</h2>
+    <p>Cały proces zajmuje mniej niż minutę.</p>
+  </hgroup>
+
+  <p class="grd">
+    <article><span class="num">01</span><h3>Pobierz FaronClient.exe</h3><p>Kliknij przycisk pobierania na górze strony i zapisz plik na Pulpicie.</p></article>
+    <article><span class="num">02</span><h3>Wpisz nick lub zaloguj się</h3><p>Uruchom program, wybierz ilość pamięci RAM, wpisz swój nick lub połącz konto Microsoft.</p></article>
+    <article><span class="num">03</span><h3>Kliknij GRAJ</h3><p>Launcher automatycznie pobierze pliki gry, załaduje FaronBoost i uruchomi Minecrafta.</p></article>
+  </p>
+</main>
+
+<footer>
+  © 2027 FaronClient. Nieoficjalny klient do gry Minecraft — nie jest powiązany z firmą Mojang ani Microsoft.
+</footer>
+
+</body>
+</html>
