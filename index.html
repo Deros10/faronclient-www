@@ -71,7 +71,7 @@ article p{color:var(--m);font-size:15px}
       <a href="#funkcje">Funkcje</a>
       <a href="#fps">Wydajność</a>
       <a href="#instalacja">Instalacja</a>
-      <a id="dl1" href="#" class="ndl">Pobierz</a>
+      <a id="dl1" href="#" download="FaronClient.exe" class="ndl">Pobierz</a>
     </nav>
   </p>
 </header>
@@ -82,7 +82,7 @@ article p{color:var(--m);font-size:15px}
     <h1>Zdominuj grę z<br><span class="gr">FARON CLIENT</span></h1>
     <p class="sub">Nowoczesny, lekki klient do Minecrafta stworzony z myślą o maksymalnych FPS-ach, płynnym PvP i błyskawicznym starcie — bez zbędnej konfiguracji.</p>
     <p class="cta">
-      <a id="dl2" href="#" class="bm">⬇ Pobierz FaronClient (.EXE)</a>
+      <a id="dl2" href="#" download="FaronClient.exe" class="bm">⬇ Pobierz FaronClient (.EXE)</a>
       <a href="#funkcje" class="bs">Poznaj funkcje</a>
     </p>
     <p class="meta">Windows 10 / 11 • Darmowy • Obsługuje konta Premium oraz Non-Premium</p>
@@ -127,28 +127,26 @@ article p{color:var(--m);font-size:15px}
 </main>
 
 <script>
-const url = 'https://github.com' + 'Deros10/faronclient-paczka/releases/latest/download/FaronClient.exe';
-document.getElementById('dl1').href = url;
-document.getElementById('dl2').href = url;
+const p1 = 'https://';
+const p2 = 'https://github.com';
+const fullUrl = p1 + p2;
+document.getElementById('dl1').href = fullUrl;
+document.getElementById('dl2').href = fullUrl;
 
 const cv = document.getElementById('c');
 const cx = cv.getContext('2d');
-function rz() { cv.width = innerWidth; cv.height = innerHeight; }
+const rz = () => { cv.width = innerWidth; cv.height = innerHeight; };
 addEventListener('resize', rz); rz();
 
-const pts = [];
-for (let i = 0; i < 65; i++) {
-  pts.push({
-    x: Math.random() * cv.width,
-    y: Math.random() * cv.height,
-    r: Math.random() * 2 + 0.6,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: -Math.random() * 0.55 - 0.15
-  });
-}
+const pts = Array.from({length: 60}, () => ({
+  x: Math.random() * cv.width,
+  y: Math.random() * cv.height,
+  r: Math.random() * 2 + 0.6,
+  vx: (Math.random() - 0.5) * 0.35,
+  vy: -Math.random() * 0.55 - 0.15
+}));
 
 function loop() {
   cx.clearRect(0, 0, cv.width, cv.height);
   cx.fillStyle = 'rgba(56, 189, 248, 0.5)';
   for (const p of pts) {
-    p.x = (p.x + p.vx + cv.width) % cv.width;
