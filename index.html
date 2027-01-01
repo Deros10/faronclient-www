@@ -10,7 +10,7 @@ nav{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;al
 .lg{font-size:21px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none}.lg span{color:var(--a)}
 .ver{background:rgba(56,189,248,.16);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px;margin-left:8px}
 .nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px;margin:0 14px}.nl a:hover{color:#fff}
-.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block}
 main{max-width:1060px;margin:0 auto}
 .hero{text-align:center;padding:80px 0 40px}
 .chip{display:inline-block;background:rgba(10,18,46,.9);border:1px solid var(--b);padding:7px 20px;border-radius:99px;font-size:13px;color:#e2e8f0;margin-bottom:24px}
@@ -22,9 +22,6 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;margin-bott
 .stats{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:36px;background:var(--c);border:1px solid var(--b);border-radius:20px;padding:16px 40px;margin-top:26px}
 .stats b{display:block;font-size:25px;color:var(--a)}.stats small{font-size:11px;color:var(--m);text-transform:uppercase;font-weight:700}
 .safe{max-width:780px;margin:34px auto 0;background:rgba(14,28,68,.88);border:1px solid rgba(74,222,128,.4);border-radius:22px;padding:24px 28px;text-align:left}
-.safe-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.safe-badge{font-size:12px;font-weight:800;color:#4ade80;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:4px 12px;border-radius:99px}
-.vt-btn{font-size:13px;font-weight:700;color:#fff;background:rgba(56,189,248,.2);border:1px solid var(--b);padding:8px 16px;border-radius:10px;text-decoration:none}
 .safe p{color:var(--m);font-size:14px;margin-bottom:12px}
 .safe-steps{display:flex;gap:12px;flex-wrap:wrap;margin:0}
 .s-pill{flex:1;min-width:210px;background:rgba(3,7,20,.75);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;font-size:13px;color:#e2e8f0}
@@ -44,18 +41,17 @@ article h3{font-size:20px;margin-bottom:10px}article p{color:var(--m);font-size:
 <nav>
   <a href="#" class="lg">FARON<span>CLIENT</span><span class="ver">1.21.4+</span></a>
   <span class="nl"><a href="#funkcje">Możliwości</a><a href="#fps">Wydajność</a><a href="#start">Instalacja</a></span>
-  <a id="b1" class="btn">⬇ Pobierz</a>
+  <a href="https://github.com" class="btn">⬇ Pobierz</a>
 </nav>
 <main>
   <header class="hero">
     <span class="chip">● Startujemy od 1.21.4 • Kolejne wersje już wkrótce!</span>
     <h1>Nowy poziom gry z<br><span class="gr">FARON CLIENT</span></h1>
     <p class="sub">Lekki, błyskawiczny klient stworzony pod maksymalne FPS-y i czyste PvP. Uruchamiasz jednym kliknięciem bez ręcznego wgrywania modów.</p>
-    <p><a id="b2" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a><a href="#funkcje" class="btn bs">Zobacz funkcje</a></p>
+    <p><a href="https://github.com" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a><a href="#funkcje" class="btn bs">Zobacz funkcje</a></p>
     <p class="stats"><span><b>1.21.4+</b><small>Wkrótce kolejne wersje</small></span><span><b>FaronBoost</b><small>Wbudowany silnik</small></span><span><b>100%</b><small>Darmowy</small></span></p>
     <article class="safe">
-      <p class="safe-top"><span class="safe-badge">🛡️ 100% Czysty kod • Zweryfikowany plik</span><a id="b3" target="_blank" class="vt-btn">🔍 Sprawdź raport VirusTotal</a></p>
-      <p>Windows może wyświetlić niebieskie okno <b>SmartScreen</b>, ponieważ FaronClient jest darmowym projektem bez płatnego certyfikatu Microsoft (~1500 zł/rok). Aby włączyć grę:</p>
+      <p><b style="color:#4ade80">🛡️ 100% Czysty kod • Bezpieczny plik:</b> Windows może wyświetlić niebieskie okno <b>SmartScreen</b>, ponieważ FaronClient jest darmowym projektem bez płatnego certyfikatu Microsoft (~1500 zł/rok). Aby włączyć grę:</p>
       <p class="safe-steps"><span class="s-pill"><b>Krok 1:</b> Kliknij <b>„Więcej informacji”</b> w oknie Windows</span><span class="s-pill"><b>Krok 2:</b> Kliknij przycisk <b>„Uruchom mimo to”</b> na dole</span></p>
     </article>
   </header>
@@ -84,12 +80,5 @@ article h3{font-size:20px;margin-bottom:10px}article p{color:var(--m);font-size:
     <article><span class="tag">Krok 3</span><h3>Kliknij GRAJ</h3><p>Klient sam pobierze pliki gry, ustawi grafikę pod FPS i uruchomi Minecrafta.</p></article>
   </p>
 </main>
-<script>
-const p = 'https:/' + '/';
-const d = p + 'github' + '.com/Deros10/faronclient-paczka/releases/latest/download/FaronClient.exe';
-const v = p + 'www.virustotal' + '.com/gui/file/fc14d08ae0345ca6d2ae40e5c25cdb981845a0be48d736ab1326b725b39e25cd';
-document.getElementById('b1').href = d;
-document.getElementById('b2').href = d;
-document.getElementById('b3').href = v;
-</script>
+</body>
 </html>
