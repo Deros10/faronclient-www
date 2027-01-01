@@ -1,89 +1,50 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FaronClient — Oficjalny Klient Minecraft 1.21.4</title>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaronClient — Klient PvP 1.21.4</title>
 <style>
 :root{--bg:#020510;--c:rgba(10,18,46,.78);--b:rgba(56,189,248,.32);--a:#38bdf8;--a2:#2563eb;--t:#f8fafc;--m:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
 body{background:radial-gradient(circle at 18% 0%,#132e75 0%,var(--bg) 52%),radial-gradient(circle at 85% 95%,#083344 0%,var(--bg) 50%);color:var(--t);min-height:100vh;padding:18px 20px 80px;line-height:1.6}
-@keyframes gp{0%,100%{box-shadow:0 0 28px rgba(56,189,248,.5)}50%{box-shadow:0 0 52px rgba(56,189,248,.9)}}
-@keyframes ts{to{background-position:-200%}}
 nav{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(22px);background:rgba(5,10,28,.85);border:1px solid var(--b);border-radius:20px;padding:12px 24px;position:sticky;top:16px;z-index:50}
-.lg{font-size:21px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none}.lg span{color:var(--a)}
-.ver{background:rgba(56,189,248,.16);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px;margin-left:8px}
-.nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px;margin:0 14px}.nl a:hover{color:#fff}
-.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block;cursor:pointer}
-main{max-width:1060px;margin:0 auto}
-.hero{text-align:center;padding:80px 0 40px}
-.chip{display:inline-block;background:rgba(10,18,46,.9);border:1px solid var(--b);padding:7px 20px;border-radius:99px;font-size:13px;color:#e2e8f0;margin-bottom:24px}
-h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;margin-bottom:20px}
-.gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8,#38bdf8,#fff);background-size:200%;-webkit-background-clip:text;color:transparent;animation:ts 4s linear infinite}
-.sub{max-width:630px;margin:0 auto 36px;color:var(--m);font-size:18px}
-.bm{padding:19px 46px;font-size:18px;border-radius:16px;animation:gp 2.4s infinite;margin:6px}
-.bs{padding:19px 32px;font-size:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);margin:6px}
-.stats{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:36px;background:var(--c);border:1px solid var(--b);border-radius:20px;padding:16px 40px;margin-top:26px}
-.stats b{display:block;font-size:25px;color:var(--a)}.stats small{font-size:11px;color:var(--m);text-transform:uppercase;font-weight:700}
-.safe{max-width:780px;margin:34px auto 0;background:rgba(14,28,68,.88);border:1px solid rgba(74,222,128,.4);border-radius:22px;padding:24px 28px;text-align:left}
-.safe p{color:var(--m);font-size:14px;margin-bottom:12px}
-.safe-steps{display:flex;gap:12px;flex-wrap:wrap;margin:0}
-.s-pill{flex:1;min-width:210px;background:rgba(3,7,20,.75);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;font-size:13px;color:#e2e8f0}
-h2{font-size:34px;font-weight:900;margin:70px 0 28px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-article{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:28px}
-.tag{font-size:11px;font-weight:800;color:var(--a);background:rgba(56,189,248,.14);border:1px solid var(--b);padding:4px 12px;border-radius:9px;display:inline-block;margin-bottom:14px}
-article h3{font-size:20px;margin-bottom:10px}article p{color:var(--m);font-size:15px}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.tier{background:rgba(4,9,24,.75);border:1px solid var(--b);border-radius:14px;padding:12px 8px;text-align:center}
-.tier small{display:block;font-size:11px;color:var(--m);text-transform:uppercase}.tier b{display:block;font-size:15px;color:var(--a)}.tier span{display:block;font-size:11px;color:#64748b}
-.bar{height:15px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:7px 0 16px}
-.fill{height:100%;background:linear-gradient(90deg,var(--a2),var(--a))}
-@media(max-width:768px){.nl{display:none}.tiers{grid-template-columns:1fr}}
+.lg{font-size:21px;font-weight:900;color:#fff;text-decoration:none}.lg span{color:var(--a)}
+.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block}
+main{max-width:1060px;margin:0 auto;text-align:center}
+.hero{padding:80px 0 40px}
+h1{font-size:clamp(44px,6.8vw,76px);font-weight:900;line-height:1.05;margin-bottom:20px}
+.gr{background:linear-gradient(90deg,#fff,#38bdf8,#818cf8);-webkit-background-clip:text;color:transparent}
+.sub{max-width:620px;margin:0 auto 36px;color:var(--m);font-size:18px}
+.bm{padding:19px 46px;font-size:18px;border-radius:16px;margin:6px}
+.safe{max-width:760px;margin:34px auto 0;background:rgba(14,28,68,.88);border:1px solid rgba(74,222,128,.4);border-radius:22px;padding:24px;text-align:left;color:var(--m);font-size:14px}
+.vt{color:var(--a);font-weight:700;text-decoration:none;float:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:50px;text-align:left}
+article{background:var(--c);border:1px solid var(--b);border-radius:22px;padding:26px}
+article h3{margin-bottom:8px}article p{color:var(--m);font-size:15px}
 </style>
+</head>
 <body>
 <nav>
-  <a href="#" class="lg">FARON<span>CLIENT</span><span class="ver">1.21.4+</span></a>
-  <span class="nl"><a href="#funkcje">Możliwości</a><a href="#fps">Wydajność</a><a href="#start">Instalacja</a></span>
-  <a id="d1" href="#pobierz" class="btn">⬇ Pobierz</a>
+  <a href="#" class="lg">FARON<span>CLIENT</span></a>
+  <a id="d1" href="https://github.com" class="btn">⬇ Pobierz</a>
 </nav>
 <main>
-  <header class="hero">
-    <span class="chip">● Startujemy od 1.21.4 • Kolejne wersje już wkrótce!</span>
+  <div class="hero">
     <h1>Nowy poziom gry z<br><span class="gr">FARON CLIENT</span></h1>
-    <p class="sub">Lekki, błyskawiczny klient stworzony pod maksymalne FPS-y i czyste PvP. Uruchamiasz jednym kliknięciem bez ręcznego wgrywania modów.</p>
-    <p><a id="d2" href="#pobierz" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a><a href="#funkcje" class="btn bs">Zobacz funkcje</a></p>
-    <p class="stats"><span><b>1.21.4+</b><small>Wkrótce kolejne wersje</small></span><span><b>FaronBoost</b><small>Wbudowany silnik</small></span><span><b>100%</b><small>Darmowy</small></span></p>
-    <article class="safe">
-      <p><b style="color:#4ade80">🛡️ 100% Czysty kod • Bezpieczny plik:</b> Windows może wyświetlić niebieskie okno <b>SmartScreen</b>, ponieważ FaronClient jest darmowym projektem bez płatnego certyfikatu Microsoft (~1500 zł/rok). Aby włączyć grę:</p>
-      <p class="safe-steps"><span class="s-pill"><b>Krok 1:</b> Kliknij <b>„Więcej informacji”</b> w oknie Windows</span><span class="s-pill"><b>Krok 2:</b> Kliknij przycisk <b>„Uruchom mimo to”</b> na dole</span></p>
-    </article>
-  </header>
-  <h2 id="funkcje">Zbudowany pod przewagę</h2>
-  <p class="grid">
-    <article><span class="tag">⚡ FaronBoost</span><h3>Autorski moduł pod prawym Shiftem</h3><p>Wbudowane menu FaronBoost oraz starannie dobrana paczka optymalizacyjna wyciskają maksimum FPS podczas dynamicznych walk.</p></article>
-    <article><span class="tag">🔐 Konta</span><h3>Premium & Non-Premium</h3><p>Zaloguj się oficjalnym kontem Microsoft jednym kliknięciem albo wpisz własny nick i graj offline bez żadnego zakładania kont.</p></article>
-    <article><span class="tag">🔄 Auto-Update</span><h3>Automatyczna synchronizacja</h3><p>Nowe wersje gry, optymalizacje i poprawki pobierają się same w tle przed startem. Możesz też dorzucać własne mody do <b>.faronclient/mods</b>.</p></article>
-  </p>
-  <h2 id="fps">Wydajność w grze (FPS)</h2>
-  <article style="max-width:740px;margin:0 auto">
-    <p style="display:flex;justify-content:space-between;font-weight:700"><span>FaronClient 1.21.4 (FaronBoost)</span><span style="color:var(--a)">~480 FPS</span></p>
-    <p class="bar"><span class="fill" style="display:block;width:92%"></span></p>
-    <p style="display:flex;justify-content:space-between;font-weight:700;color:var(--m)"><span>Zwykły Minecraft (Vanilla)</span><span>~145 FPS</span></p>
-    <p class="bar"><span class="fill" style="display:block;width:30%;background:#475569"></span></p>
-    <p class="tiers">
-      <span class="tier"><small>💻 Słaby PC</small><b>120–180 FPS</b><span>zamiast ~45 FPS</span></span>
-      <span class="tier"><small>🖥️ Średni PC</small><b>280–420 FPS</b><span>zamiast ~120 FPS</span></span>
-      <span class="tier"><small>🚀 Dobry PC</small><b>500+ FPS</b><span>zamiast ~180 FPS</span></span>
-    </p>
-  </article>
-  <h2 id="start">Wejdź do gry w 30 sekund</h2>
-  <p class="grid">
-    <article><span class="tag">Krok 1</span><h3>Pobierz plik .EXE</h3><p>Kliknij przycisk pobierania na górze strony i zapisz FaronClient.exe na komputerze.</p></article>
-    <article><span class="tag">Krok 2</span><h3>Wybierz konto i RAM</h3><p>Wpisz swój nick lub zaloguj się przez Microsoft oraz ustaw suwakiem pamięć RAM.</p></article>
-    <article><span class="tag">Krok 3</span><h3>Kliknij GRAJ</h3><p>Klient sam pobierze pliki gry, ustawi grafikę pod FPS i uruchomi Minecrafta.</p></article>
-  </p>
+    <p class="sub">Lekki klient Minecraft 1.21.4+ stworzony pod maksymalne FPS-y, czyste PvP i szybki start bez ręcznego wgrywania modów.</p>
+    <a id="d2" href="https://github.com" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a>
+    <div class="safe">
+      <a id="vt" href="https://virustotal.com" target="_blank" class="vt">🔍 Raport VirusTotal</a>
+      <strong style="color:#4ade80">🛡️ Bezpieczny plik (100% czysty kod)</strong><br><br>
+      Jeśli Windows wyświetli okno SmartScreen (brak płatnego certyfikatu Microsoft), kliknij <b>„Więcej informacji”</b>, a następnie <b>„Uruchom mimo to”</b>.
+    </div>
+  </div>
+  <div class="grid">
+    <article><h3>⚡ Wbudowany FaronBoost</h3><p>Moduł pod prawym Shiftem oraz zestaw optymalizacji zapewniają płynną rozgrywkę i wysoki FPS.</p></article>
+    <article><h3>🔐 Premium & Non-Premium</h3><p>Zaloguj się przez konto Microsoft albo wpisz własny nick i graj w trybie offline.</p></article>
+    <article><h3>🔄 Automatyczne aktualizacje</h3><p>Nowe wersje i poprawki pobierają się same w tle. Własne mody możesz wrzucać do <b>.faronclient/mods</b>.</p></article>
+  </div>
 </main>
-<script>
-const p = ['ht' + 'tps:/', 'github' + '.com', 'Deros10', 'faronclient-paczka', 'releases', 'latest', 'download', 'FaronClient' + '.exe'].join('/');
-document.getElementById('d1').href = p;
-document.getElementById('d2').href = p;
-</script>
 </body>
 </html>
