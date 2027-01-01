@@ -19,7 +19,7 @@ nav{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;al
 .gem{width:11px;height:11px;background:linear-gradient(135deg,#38bdf8,#818cf8);border-radius:3px;transform:rotate(45deg);box-shadow:0 0 14px #38bdf8}
 .lg span{color:var(--a)}.ver{background:rgba(56,189,248,.16);border:1px solid var(--b);color:var(--a);font-size:11px;padding:2px 9px;border-radius:99px;font-weight:800}
 .nl a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px;margin:0 15px}.nl a:hover{color:#fff}
-.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block;transition:.25s;cursor:pointer;border:0}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(56,189,248,.75)}
+.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;padding:10px 24px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(56,189,248,.75)}
 main{max-width:1060px;margin:0 auto}
 .hero{text-align:center;padding:80px 0 40px}
 .chip{display:inline-flex;align-items:center;gap:9px;background:rgba(10,18,46,.9);border:1px solid var(--b);padding:7px 20px;border-radius:99px;font-size:13px;font-weight:600;color:#e2e8f0;margin-bottom:24px}
@@ -34,7 +34,7 @@ h1{font-size:clamp(44px,6.8vw,78px);font-weight:900;line-height:1.05;letter-spac
 .safe{max-width:780px;margin:34px auto 0;background:linear-gradient(145deg,rgba(14,28,68,.88),rgba(7,14,36,.92));border:1px solid rgba(74,222,128,.4);border-radius:22px;padding:24px 28px;text-align:left}
 .safe-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
 .safe-badge{font-size:12px;font-weight:800;color:#4ade80;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:4px 12px;border-radius:99px}
-.vt-btn{font-size:13px;font-weight:700;color:#fff;background:rgba(56,189,248,.2);border:1px solid var(--b);padding:8px 16px;border-radius:10px;text-decoration:none;cursor:pointer}.vt-btn:hover{background:rgba(56,189,248,.38)}
+.vt-btn{font-size:13px;font-weight:700;color:#fff;background:rgba(56,189,248,.2);border:1px solid var(--b);padding:8px 16px;border-radius:10px;text-decoration:none}.vt-btn:hover{background:rgba(56,189,248,.38)}
 .safe p{color:var(--m);font-size:14px;margin-bottom:12px}
 .safe-steps{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:0!important}
 .s-pill{flex:1;min-width:210px;background:rgba(3,7,20,.75);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;font-size:13px;color:#e2e8f0}
@@ -59,14 +59,14 @@ article h3{font-size:20px;font-weight:800;margin-bottom:10px}article p{color:var
 <nav>
   <a href="#" class="lg"><i class="gem"></i>FARON<span>CLIENT</span><span class="ver">1.21.4+</span></a>
   <span class="nl"><a href="#funkcje">Możliwości</a><a href="#fps">Wydajność</a><a href="#start">Instalacja</a></span>
-  <button onclick="location.href='https://github'+'.com/Deros10/faronclient-paczka/releases/latest/download/FaronClient.exe'" class="btn">⬇ Pobierz</button>
+  <a href="pobierz.html" class="btn">⬇ Pobierz</a>
 </nav>
 <main>
   <header class="hero">
     <span class="chip"><i class="dot"></i> Startujemy od 1.21.4 • Kolejne wersje już wkrótce!</span>
     <h1>Nowy poziom gry z<br><span class="gr">FARON CLIENT</span></h1>
     <p class="sub">Lekki, błyskawiczny klient stworzony pod maksymalne FPS-y i czyste PvP. Uruchamiasz jednym kliknięciem bez ręcznego wgrywania modów.</p>
-    <p><button onclick="location.href='https://github'+'.com/Deros10/faronclient-paczka/releases/latest/download/FaronClient.exe'" class="btn bm">⬇ Pobierz FaronClient (.EXE)</button><a href="#funkcje" class="btn bs">Zobacz funkcje</a></p>
+    <p><a href="pobierz.html" class="btn bm">⬇ Pobierz FaronClient (.EXE)</a><a href="#funkcje" class="btn bs">Zobacz funkcje</a></p>
     <p class="stats">
       <span><b>1.21.4+</b><small>Wkrótce kolejne wersje</small></span>
       <span><b>FaronBoost</b><small>Wbudowany silnik</small></span>
@@ -75,7 +75,7 @@ article h3{font-size:20px;font-weight:800;margin-bottom:10px}article p{color:var
     <article class="safe">
       <p class="safe-top">
         <span class="safe-badge">🛡️ 100% Czysty kod • Zweryfikowany plik</span>
-        <button onclick="window.open('https://www.virustotal'+'.com/gui/file/fc14d08ae0345ca6d2ae40e5c25cdb981845a0be48d736ab1326b725b39e25cd','_blank')" class="vt-btn">🔍 Sprawdź raport VirusTotal</button>
+        <a href="skan.html" target="_blank" class="vt-btn">🔍 Sprawdź raport VirusTotal</a>
       </p>
       <p>Windows może wyświetlić niebieskie okno <b>SmartScreen</b>, ponieważ FaronClient jest darmowym projektem bez płatnego certyfikatu Microsoft (~1500 zł/rok). Aby włączyć grę:</p>
       <p class="safe-steps">
@@ -99,3 +99,9 @@ article h3{font-size:20px;font-weight:800;margin-bottom:10px}article p{color:var
     <p class="tiers">
       <span class="tier"><small>💻 Słaby PC</small><b>120–180 FPS</b><span>zamiast ~45 FPS</span></span>
       <span class="tier"><small>🖥️ Średni PC</small><b>280–420 FPS</b><span>zamiast ~120 FPS</span></span>
+      <span class="tier"><small>🚀 Dobry PC</small><b>500+ FPS</b><span>zamiast ~180 FPS</span></span>
+    </p>
+    <p style="margin-top:12px;font-size:12px;color:#64748b">* Dokładna liczba klatek zależy od procesora, karty graficznej oraz ilości przydzielonego RAM-u.</p>
+  </article>
+  <h2 id="start">Wejdź do gry w 30 sekund</h2>
+  <p class="grid">
