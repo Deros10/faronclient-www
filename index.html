@@ -1,5 +1,4 @@
 import os
-import sys
 import json
 import zipfile
 import threading
@@ -13,10 +12,7 @@ APP_DIR = os.path.join(os.getenv("APPDATA"), ".faronclient")
 os.makedirs(APP_DIR, exist_ok=True)
 CONFIG_FILE = os.path.join(APP_DIR, "config.json")
 MC_VERSION = "1.21.4"
-
-# Bezpośredni link do Twojej paczki modów na GitHubie
 MODS_URL = "https://github.com"
-
 
 def load_cfg():
     if os.path.exists(CONFIG_FILE):
@@ -27,14 +23,12 @@ def load_cfg():
             pass
     return {"nick": "Gracz", "ram": 4}
 
-
 def save_cfg(data):
     try:
         with open(CONFIG_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
     except Exception:
         pass
-
 
 class FaronLauncher(tk.Tk):
     def __init__(self):
@@ -43,72 +37,34 @@ class FaronLauncher(tk.Tk):
         self.geometry("760x460")
         self.resizable(False, False)
         self.configure(bg="#040817")
-
         self.cfg = load_cfg()
         self.is_running = False
         self.build_ui()
 
     def build_ui(self):
-        # Nagłówek
         top = tk.Frame(self, bg="#08112b", height=60)
         top.pack(fill="x")
-        tk.Label(
-            top, text="FARON CLIENT", font=("Segoe UI", 18, "bold"),
-            fg="#38bdf8", bg="#08112b"
-        ).pack(side="left", padx=24, pady=14)
-        tk.Label(
-            top, text="Wersja 1.21.4 + FaronBoost", font=("Segoe UI", 10, "bold"),
-            fg="#94a3b8", bg="#08112b"
-        ).pack(side="right", padx=24)
+        tk.Label(top, text="FARON CLIENT", font=("Segoe UI", 18, "bold"), fg="#38bdf8", bg="#08112b").pack(side="left", padx=24, pady=14)
+        tk.Label(top, text="Wersja 1.21.4 + FaronBoost", font=("Segoe UI", 10, "bold"), fg="#94a3b8", bg="#08112b").pack(side="right", padx=24)
 
-        # Środek
         main = tk.Frame(self, bg="#040817")
         main.pack(expand=True, fill="both", padx=32, pady=20)
 
-        # Nick
-        tk.Label(
-            main, text="Twój Nick (Non-Premium):", font=("Segoe UI", 11, "bold"),
-            fg="#e2e8f0", bg="#040817"
-        ).pack(anchor="w")
+        tk.Label(main, text="Twój Nick (Non-Premium):", font=("Segoe UI", 11, "bold"), fg="#e2e8f0", bg="#040817").pack(anchor="w")
         self.nick_var = tk.StringVar(value=self.cfg.get("nick", "Gracz"))
-        self.nick_entry = tk.Entry(
-            main, textvariable=self.nick_var, font=("Segoe UI", 13),
-            bg="#0f1d45", fg="#ffffff", insertbackground="#38bdf8",
-            relief="flat", width=28
-        )
-        self.nick_entry.pack(anchor="w", pady=(6, 18), ipady=6)
+        tk.Entry(main, textvariable=self.nick_var, font=("Segoe UI", 13), bg="#0f1d45", fg="#ffffff", insertbackground="#38bdf8", relief="flat", width=28).pack(anchor="w", pady=(6, 18), ipady=6)
 
-        # Suwak RAM
         self.ram_var = tk.IntVar(value=self.cfg.get("ram", 4))
-        self.ram_label = tk.Label(
-            main, text=f"Przydzielona pamięć RAM: {self.ram_var.get()} GB",
-            font=("Segoe UI", 11, "bold"), fg="#e2e8f0", bg="#040817"
-        )
+        self.ram_label = tk.Label(main, text=f"Przydzielona pamięć RAM: {self.ram_var.get()} GB", font=("Segoe UI", 11, "bold"), fg="#e2e8f0", bg="#040817")
         self.ram_label.pack(anchor="w")
 
-        ram_slider = tk.Scale(
-            main, from_=2, to=16, orient="horizontal", variable=self.ram_var,
-            bg="#040817", fg="#38bdf8", highlightthickness=0, troughcolor="#0f1d45",
-            activebackground="#38bdf8", length=320, showvalue=False,
-            command=lambda v: self.ram_label.config(text=f"Przydzielona pamięć RAM: {v} GB")
-        )
-        ram_slider.pack(anchor="w", pady=(6, 22))
+        tk.Scale(main, from_=2, to=16, orient="horizontal", variable=self.ram_var, bg="#040817", fg="#38bdf8", highlightthickness=0, troughcolor="#0f1d45", activebackground="#38bdf8", length=320, showvalue=False, command=lambda v: self.ram_label.config(text=f"Przydzielona pamięć RAM: {v} GB")).pack(anchor="w", pady=(6, 22))
 
-        # Przycisk GRAJ
-        self.play_btn = tk.Button(
-            main, text="▶  GRAJ TERAZ", font=("Segoe UI", 15, "bold"),
-            bg="#2563eb", fg="#ffffff", activebackground="#38bdf8",
-            activeforeground="#ffffff", relief="flat", cursor="hand2",
-            width=24, height=2, command=self.start_game_thread
-        )
+        self.play_btn = tk.Button(main, text="GRAJ TERAZ", font=("Segoe UI", 15, "bold"), bg="#2563eb", fg="#ffffff", activebackground="#38bdf8", activeforeground="#ffffff", relief="flat", cursor="hand2", width=24, height=2, command=self.start_game_thread)
         self.play_btn.pack(pady=(6, 14))
 
-        # Status
         self.status_var = tk.StringVar(value="Gotowy do uruchomienia gry.")
-        tk.Label(
-            main, textvariable=self.status_var, font=("Segoe UI", 10),
-            fg="#38bdf8", bg="#040817", wraplength=680
-        ).pack()
+        tk.Label(main, textvariable=self.status_var, font=("Segoe UI", 10), fg="#38bdf8", bg="#040817", wraplength=680).pack()
 
     def set_status(self, text):
         self.after(0, lambda: self.status_var.set(text))
@@ -120,11 +76,9 @@ class FaronLauncher(tk.Tk):
         if not nick:
             messagebox.showwarning("Brak nicku", "Wpisz swój nick przed uruchomieniem gry!")
             return
-
         self.cfg["nick"] = nick
         self.cfg["ram"] = self.ram_var.get()
         save_cfg(self.cfg)
-
         self.is_running = True
         self.play_btn.config(state="disabled", text="URUCHAMIANIE...", bg="#1e3a8a")
         threading.Thread(target=self.launch_process, args=(nick, self.ram_var.get()), daemon=True).start()
@@ -144,21 +98,13 @@ class FaronLauncher(tk.Tk):
 
     def launch_process(self, nick, ram_gb):
         try:
-            callback = {
-                "setStatus": lambda s: self.set_status(s),
-                "setProgress": lambda p: None,
-                "setMax": lambda m: None,
-            }
-
+            callback = {"setStatus": lambda s: self.set_status(s), "setProgress": lambda p: None, "setMax": lambda m: None}
             self.set_status("Instalowanie / sprawdzanie plików Minecraft 1.21.4...")
             minecraft_launcher_lib.install.install_minecraft_version(MC_VERSION, APP_DIR, callback=callback)
-
             self.set_status("Instalowanie silnika Fabric 1.21.4...")
             minecraft_launcher_lib.fabric.install_fabric(MC_VERSION, APP_DIR, callback=callback)
-
             self.sync_mods()
 
-            # Znajdź zainstalowaną wersję Fabric
             versions = minecraft_launcher_lib.utils.get_installed_versions(APP_DIR)
             fabric_ver = next((v["id"] for v in versions if "fabric" in v["id"].lower() and MC_VERSION in v["id"]), None)
             if not fabric_ver:
@@ -170,19 +116,16 @@ class FaronLauncher(tk.Tk):
                 "token": "",
                 "jvmArguments": [f"-Xmx{ram_gb}G", f"-Xms2G"],
             }
-
             self.set_status("Uruchamianie Minecrafta...")
             cmd = minecraft_launcher_lib.command.get_minecraft_command(fabric_ver, APP_DIR, options)
             subprocess.Popen(cmd, cwd=APP_DIR)
-
             self.set_status("Gra została uruchomiona!")
         except Exception as e:
             self.set_status(f"Błąd: {e}")
             self.after(0, lambda: messagebox.showerror("Błąd uruchamiania", str(e)))
         finally:
             self.is_running = False
-            self.after(0, lambda: self.play_btn.config(state="normal", text="▶  GRAJ TERAZ", bg="#2563eb"))
-
+            self.after(0, lambda: self.play_btn.config(state="normal", text="GRAJ TERAZ", bg="#2563eb"))
 
 if __name__ == "__main__":
     app = FaronLauncher()
